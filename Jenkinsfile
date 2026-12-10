@@ -2,10 +2,11 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'Maven'
-         
+ environment {
+        M2_HOME = '/opt/maven'
+        PATH = "${M2_HOME}/bin:${PATH}"
     }
+
 
     stages {
         stage('Git Checkout') {
