@@ -4,7 +4,7 @@ pipeline {
 
     tools {
         maven 'Maven'
-        jdk 'JDK21'
+         
     }
 
     stages {
@@ -21,21 +21,7 @@ pipeline {
             }
         }
 
-        stage('Verify WAR') {
-            steps {
-                sh 'ls -lh target/*.war'
-            }
-        }
-    }
-
-    post {
-        success {
-            archiveArtifacts artifacts: 'target/*.war',
-                             fingerprint: true
-        }
-        failure {
-            echo 'WAR file build failed!'
-        }
-    }
+        
+    }   
 }
 
