@@ -31,12 +31,11 @@ pipeline {
 
                     // Execute Sonar Scanner
                     sh """
-                     ${scannerHome}/bin/sonar-scanner \
-                    -Dsonar.projectKey=Umang-Project \
+                   
+                    mvn clean verify sonar:sonar \
                     -Dsonar.organization=umang-org \
-                    -Dsonar.sources=src/main/java \
-                    -Dsonar.java.binaries=target/classes
-               
+                    -Dsonar.projectKey=Umang-Project
+                                  
                     """
                 }
             }
