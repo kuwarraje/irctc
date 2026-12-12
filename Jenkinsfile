@@ -5,9 +5,6 @@ pipeline {
  environment {
         M2_HOME = '/opt/maven'
         PATH = "${M2_HOME}/bin:${PATH}"
-    }
-// Sonar Scanner Name
-    environment {
         scannerHome = tool 'Sonar-Qube-Scanner'
     }
 
