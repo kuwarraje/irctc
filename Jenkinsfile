@@ -31,11 +31,10 @@ pipeline {
 
                     // Execute Sonar Scanner
                     sh """
-                   
-                    mvn clean verify sonar:sonar \
-                    -Dsonar.organization=umang-org \
-                    -Dsonar.projectKey=Umang-Project
-                                  
+                   mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                   -Dsonar.organization=umang-org \
+                   -Dsonar.projectKey=Umang-Project
+                                                    
                     """
                 }
             }
