@@ -26,10 +26,7 @@ pipeline {
  
             steps {
 
-                // SonarQube Server Name
-                withSonarQubeEnv('Sonar-Qube-Server') {
-
-               
+            
                 environment {
                        scannerHome = tool 'Sonar-Qube-Scanner '
                      }
