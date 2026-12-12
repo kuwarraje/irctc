@@ -5,7 +5,7 @@ pipeline {
  environment {
         M2_HOME = '/opt/maven'
         PATH = "${M2_HOME}/bin:${PATH}"
-        scannerHome = tool 'Sonar-Qube-Scanner'
+       
     }
 
 
@@ -23,22 +23,23 @@ pipeline {
                 sh 'mvn clean package'
             }
         }
- stage('SonarQube Analysis') {
+ 
             steps {
 
                 // SonarQube Server Name
                 withSonarQubeEnv('Sonar-Qube-Server') {
 
-                    // Execute Sonar Scanner
-                    sh """
-                   mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-                   -Dsonar.organization=umang-org \
-                   -Dsonar.projectKey=Umang-Project
-                                                    
-                    """
+               
+                environment {
+                       scannerHome = tool 'Sonar-Qube-Scanner '
+                     }
+
+                 steps {
+                       withSonarQubeEnv('Sonar-Qube-Server') {
+                       sh '${scannerHome}/bin/sonar-scanner'
                 }
             }
-        }
+ 
 
         
     }   
