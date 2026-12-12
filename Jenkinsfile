@@ -32,9 +32,6 @@ pipeline {
                     // Execute Sonar Scanner
                     sh """
                     ${scannerHome}/bin/sonar-scanner \
-                    -Dsonar.projectKey=MyJavaProject \
-                    -Dsonar.sources=src/main/java \
-                    -Dsonar.java.binaries=target/classes
                     """
                 }
             }
