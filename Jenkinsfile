@@ -6,6 +6,11 @@ pipeline {
         M2_HOME = '/opt/maven'
         PATH = "${M2_HOME}/bin:${PATH}"
     }
+// Sonar Scanner Name
+    environment {
+        scannerHome = tool 'Sonar-Qube-Scanner'
+    }
+
 
 
     stages {
@@ -19,6 +24,22 @@ pipeline {
         stage('Build WAR') {
             steps {
                 sh 'mvn clean package'
+            }
+        }
+ stage('SonarQube Analysis') {
+            steps {
+
+                // SonarQube Server Name
+                withSonarQubeEnv('Sonar-Qube-Server') {
+
+                    // Execute Sonar Scanner
+                    sh """
+                    ${scannerHome}/bin/sonar-scanner \
+                    -Dsonar.projectKey=MyJavaProject \
+                    -Dsonar.sources=src/main/java \
+                    -Dsonar.java.binaries=target/classes
+                    """
+                }
             }
         }
 
